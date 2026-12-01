@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa Maria La Ratera | Portafolio</title>
+<meta name="description" content="Portafolio de Santa Maria La Ratera, artista drag de la Ciudad de México.">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#inicio">SM<span>✦</span>LR</a>
+  <span class="location">La Ratera TV · CDMX</span>
+  <nav class="top-nav" aria-label="Navegación principal">
+    <a class="nav-link" href="#looks">La paca de la ratera</a>
+    <a class="nav-link" href="#drag-with-me">Dedrag With Me</a>
+    <a class="nav-link events-nav" href="#eventos">Eventos</a>
+    <a class="nav-link" href="https://www.instagram.com/santamarialaratera/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+    <button class="fx-toggle" type="button" aria-pressed="false" hidden>Sonidos de rata</button>
+  </nav>
+</header>
+<main id="inicio">
+  <section class="hero" aria-labelledby="nombre">
+    <div class="screen tv-intro">
+      <video id="portada" class="loop" muted loop playsinline preload="metadata" poster="assets/portada.jpg" aria-hidden="true">
+        <source src="assets/portada.mp4" type="video/mp4">
+      </video>
+      <div class="station-title" aria-hidden="true"><span>Estás viendo</span><strong>La Ratera TV</strong></div>
+      <span class="tv-static intro-static" aria-hidden="true"></span>
+      <button type="button" id="motion" hidden>Reproducir videos</button>
+    </div>
+    <div class="title-band">
+      <div>
+        <h1 id="nombre">Santa Maria <span>La Ratera</span></h1>
+        <p class="artist-motto">La que no está dispuesta a ser corriente, no está dispuesta a hacer historia.</p>
+      </div>
+      <a class="cta" href="#looks">Se busca <span aria-hidden="true">↘</span><small>Ver la paca de la ratera</small></a>
+    </div>
+    <div class="station-player" role="group" aria-label="Música de La Ratera TV" hidden>
+      <button type="button" id="station-play" aria-controls="station-song">▶ Prender la rola</button>
+      <p class="station-track">ROSALÍA · BIZCOCHITO <small>(toy phone version)</small></p>
+      <label class="station-volume">Volumen <input type="range" id="station-volume" min="0" max="100" value="30"></label>
+      <p class="station-message" role="status"></p>
+      <audio id="station-song" src="assets/bizcochito-toy-phone.mp3" preload="none" loop></audio>
+    </div>
+  </section>
+  <section id="looks" class="gallery" aria-labelledby="looks-title">
+    <div class="gallery-header">
+      <h2 id="looks-title">La <span class="stolen-letters">paca</span> de la ratera</h2>
+      <div class="gallery-tools">
+      <button class="rat" type="button" aria-label="Que la rata elija"><img src="assets/ratita-cursor.png" width="40" height="32" alt=""><span>Que la rata elija</span></button>
+      </div>
+    </div>
+    <p class="sr-only" id="rat-note" role="status"></p>
+    <div class="grid">
+      <button class="look" type="button" aria-label="Ampliar look granate">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/granate.jpg" aria-hidden="true">
+          <source src="assets/granate.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar look verde">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/verde.jpg" aria-hidden="true">
+          <source src="assets/verde.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar look rojo">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/rojo.jpg" aria-hidden="true">
+          <source src="assets/rojo.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar look negro">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/negro.jpg" aria-hidden="true">
+          <source src="assets/negro.mp4" type="video/mp4">
+        </video>
+      </button>
+    </div>
+    <div class="grid vertical-looks" role="group" aria-label="Looks en formato vertical">
+      <button class="look" type="button" aria-label="Ampliar clip vertical de Looks 1">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/look-vertical-1.jpg" aria-hidden="true">
+          <source src="assets/look-vertical-1.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar clip vertical de Looks 2">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/look-vertical-2.jpg" aria-hidden="true">
+          <source src="assets/look-vertical-2.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar clip vertical de Looks 3">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/look-vertical-3.jpg" aria-hidden="true">
+          <source src="assets/look-vertical-3.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar clip vertical de Looks 4">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/look-vertical-4.jpg" aria-hidden="true">
+          <source src="assets/look-vertical-4.mp4" type="video/mp4">
+        </video>
+      </button>
+    </div>
+    <div class="photos look-mosaic" aria-label="Fotos de Looks">
+      <button class="photo" type="button">
+        <img src="assets/fotos/estudio-tv.jpg" loading="lazy" alt="Look negro con peluca cobriza junto a un televisor retro rojo">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/retrato-turquesa.jpg" loading="lazy" alt="Santa Maria con lazo negro y luz turquesa">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/retrato-negro-1.jpg" loading="lazy" alt="Santa Maria de pie con vestuario negro y collar rojo">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/estudio-granate.jpg" loading="lazy" alt="Look granate con hombros en punta sobre fondo fucsia">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/neon-rojo-1.jpg" loading="lazy" alt="Santa Maria con peluca roja, look negro y vaso azul bajo el neón">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/estudio-verde.jpg" loading="lazy" alt="Look verde ácido con peluca roja y botas negras">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/retrato-negro-4.jpg" loading="lazy" alt="Primer plano con peinado alto y collar rojo">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/pasarela-violeta.jpg" loading="lazy" alt="Actuación en una pasarela roja bajo luces violetas y el neón de Baby">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/estudio-azul.jpg" loading="lazy" alt="Vestido rojo brillante y peluca rubia alta sobre fondo azul">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/camerino-5144.jpg" loading="lazy" alt="Retrato en camerino con peluca roja y maquillaje de rayas">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/escena-fucsia.jpg" loading="lazy" alt="Santa Maria con corsé de estrellas bajo luz fucsia">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/collage-01.jpg" loading="lazy" alt="Collage con Santa Maria en primer plano, de pie y agachada">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/iridiscente.jpg" loading="lazy" alt="Look iridiscente y plataformas bajo luz violeta, visto desde arriba">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/retrato-negro-2.jpg" loading="lazy" alt="Santa Maria inclinada junto a una pared con los brazos abiertos">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/estudio-cumple.jpg" loading="lazy" alt="Vestido rojo con hombros en punta y peinado alto rojo y negro">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/retrato-fantasia.jpg" loading="lazy" alt="Retrato fantástico con peinado alto y maquillaje fucsia">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/neon-rojo-2.jpg" loading="lazy" alt="Santa Maria con peluca roja y look negro posando bajo el neón rojo">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/collage-03.jpg" loading="lazy" alt="Collage de dos poses con vestuario negro y peluca roja en punta">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/retrato-negro-3.jpg" loading="lazy" alt="Retrato con maquillaje gráfico y collar de piedras rojas">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/estudio-corse.jpg" loading="lazy" alt="Corsé negro con cadenas, guantes largos y peluca rubia">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/camerino-5145.jpg" loading="lazy" alt="Primer plano del maquillaje de rayas frente al espejo">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/collage-02.jpg" loading="lazy" alt="Collage con Santa Maria sentada y de pie sobre un fondo rosa">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/retrato-negro-5.jpg" loading="lazy" alt="Retrato con collar rojo y un cigarrillo">
+      </button>
+    </div>
+  </section>
+  <section id="drag-with-me" class="gallery" aria-labelledby="drag-with-me-title">
+    <div class="gallery-header">
+      <h2 id="drag-with-me-title" lang="en">Dedrag With Me</h2>
+    </div>
+    <video class="drag-with-me-video" width="720" height="1280" controls playsinline preload="metadata" poster="assets/drag-with-me.jpg" aria-label="Dedrag With Me, video completo con sonido">
+      <source src="assets/drag-with-me.mp4" type="video/mp4">
+      <a href="assets/drag-with-me.mp4">Abrir video completo</a>
+    </video>
+  </section>
+  <section id="actuaciones" class="gallery performances" aria-labelledby="actuaciones-title">
+    <div class="gallery-header">
+      <h2 id="actuaciones-title">Actuaciones</h2>
+
+    </div>
+    <div class="grid">
+      <button class="look" type="button" aria-label="Ampliar lip sync con vestuario naranja">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/lipsync-naranja.jpg" aria-hidden="true">
+          <source src="assets/lipsync-naranja.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar lip sync con iluminación turquesa">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/lipsync-turquesa.jpg" aria-hidden="true">
+          <source src="assets/lipsync-turquesa.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar lip sync de Bring Back My Girls">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/bring-back-my-girls.jpg" aria-hidden="true">
+          <source src="assets/bring-back-my-girls.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar lip sync de Mocatriz">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/mocatriz.jpg" aria-hidden="true">
+          <source src="assets/mocatriz.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar show de fuego">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/show-fuego.jpg" aria-hidden="true">
+          <source src="assets/show-fuego.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar clip de Paca la Piraña">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/paca-1.jpg" aria-hidden="true">
+          <source src="assets/paca-1.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar clip de Alex Lora">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/alex-lora.jpg" aria-hidden="true">
+          <source src="assets/alex-lora.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar clip de Sandra Cuevas">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/sandra-cuevas.jpg" aria-hidden="true">
+          <source src="assets/sandra-cuevas.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look" type="button" aria-label="Ampliar clip de José José">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/jose-jose.jpg" aria-hidden="true">
+          <source src="assets/jose-jose.mp4" type="video/mp4">
+        </video>
+      </button>
+      <button class="look sound-look" type="button" data-sound aria-label="Ver actuación con sonido">
+        <span class="video-fallback" aria-hidden="true">▶</span>
+        <video class="loop" muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="assets/actuacion-con-sonido.mp4" type="video/mp4">
+        </video>
+        <span class="sound-label" aria-hidden="true">Ver con sonido</span>
+      </button>
+      <button class="look sound-look" type="button" data-sound aria-label="Ver actuación con sonido, video 2">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/actuacion-sonido-uno.jpg" aria-hidden="true">
+          <source src="assets/actuacion-sonido-uno.mp4" type="video/mp4">
+        </video>
+        <span class="sound-label" aria-hidden="true">Ver con sonido</span>
+      </button>
+      <button class="look sound-look" type="button" data-sound aria-label="Ver actuación con sonido, video 3">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/actuacion-sonido-dos.jpg" aria-hidden="true">
+          <source src="assets/actuacion-sonido-dos.mp4" type="video/mp4">
+        </video>
+        <span class="sound-label" aria-hidden="true">Ver con sonido</span>
+      </button>
+      <button class="look sound-look" type="button" data-sound aria-label="Ver actuación con sonido, video 4">
+        <video class="loop" muted loop playsinline preload="metadata" poster="assets/actuacion-sonido-tres.jpg" aria-hidden="true">
+          <source src="assets/actuacion-sonido-tres.mp4" type="video/mp4">
+        </video>
+        <span class="sound-label" aria-hidden="true">Ver con sonido</span>
+      </button>
+    </div>
+  </section>
+  <section class="gallery performances" id="carteles" aria-labelledby="carteles-title">
+    <div class="gallery-header"><h2 id="carteles-title">Carteles</h2></div>
+    <div class="photos posters">
+      <button class="photo" type="button">
+        <img src="assets/fotos/se-busca.png" loading="lazy" alt="Cartel satírico Se busca de Santa Maria La Ratera">
+      </button>
+      <button class="photo" type="button">
+        <img src="assets/fotos/monster-halloween.jpg" loading="lazy" alt="Cartel Monster Halloween de Monster x Baby con Santa Maria La Ratera">
+      </button>
+    </div>
+  </section>
+  <div id="secret-channel" hidden>
+    <button class="look" type="button" aria-label="Ampliar clip secreto de camerino">
+      <video class="loop" muted loop playsinline preload="none" poster="assets/drag-with-me.jpg" aria-hidden="true">
+        <source src="assets/canal-secreto.mp4" type="video/mp4">
+      </video>
+    </button>
+  </div>
+  <section id="eventos" class="events" aria-labelledby="eventos-title">
+    <h2 id="eventos-title">Manifiéstame<br>en tus eventos</h2>
+    <div class="ouija-board">
+      <div class="ouija-letters" aria-hidden="true">
+        <div><span>✦</span><span>SÍ</span><span>NO</span><span>✦</span></div>
+        <p>ABCDEFGHIJKLM</p>
+        <p>NÑOPQRSTUVWXYZ</p>
+        <p>0123456789</p>
+      </div>
+    <a class="cta ouija-pointer" href="https://wa.me/524431918463?text=Hola%2C%20Santa%20Maria.%20Quiero%20manifestarte%20en%20mi%20evento." target="_blank" rel="noopener noreferrer">Abrir conversación en WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer><span>Santa Maria La Ratera</span><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-label="Vista ampliada">
+  <div class="dialog-bar"><form method="dialog"><button type="submit">Cerrar ×</button></form></div>
+  <video muted loop playsinline controls hidden></video>
+  <img alt="" hidden>
+</dialog>
+<!-- Squeaky Rat (Death, Pain), Iwan ‘qubodup’ Gabovitch, CC0: https://opengameart.org/content/squeaky-rat -->
+<audio id="rat-squeak" src="assets/chillido-rata.flac" preload="auto"></audio>
+<audio id="rat-short-squeak" src="assets/chillido-corto.flac" preload="auto"></audio>
+<audio id="rat-scratch" src="assets/rasguno-rata.wav" preload="auto"></audio>
+<audio id="rat-steps" src="assets/patitas-rata.wav" preload="auto"></audio>
+</body>
+</html>
