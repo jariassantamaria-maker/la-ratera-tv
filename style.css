@@ -77,7 +77,7 @@ dialog video{max-height:calc(90dvh - 56px);object-fit:contain}
   --paper:#f5e5d7;
   --ink:#130c16;
   --acid:#deff73;
-  --poster-font:Impact,"Arial Narrow",sans-serif;
+  --poster-font:"Pixelify Sans",monospace;
   --label-font:"Courier New",monospace;
 }
 body{
@@ -93,7 +93,7 @@ body{
 .hero{background:linear-gradient(160deg,#2b1329,var(--ink) 65%)}
 .screen{border:2px solid #a95a90;box-shadow:5px 6px #471c42}
 h1,.gallery h2,.events h2{font-family:var(--poster-font);font-weight:700;text-transform:uppercase;letter-spacing:.015em}
-.artist-motto{max-width:34ch;font-family:Georgia,serif;font-style:italic;color:var(--paper)}
+.artist-motto{max-width:34ch;font-family:inherit;font-style:italic;color:var(--paper)}
 .cta{box-shadow:4px 4px var(--acid);border:2px solid var(--ink);white-space:normal}
 .gallery-header{gap:10px;border-bottom:1px dashed #ff9ede83;padding-bottom:14px}
 .gallery h2{font-size:clamp(2rem,8vw,7rem);color:var(--accent);text-shadow:3px 3px #702d66}
@@ -490,11 +490,17 @@ footer{border-color:#ff9ede83}
   pointer-events: none;
 }
 
-:root { --poster-font: Georgia, "Times New Roman", serif; }
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("assets/pixelify-sans-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
 h1, .gallery h2, .events h2, .station-title strong {
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: -.055em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -.025em;
 }
 .gallery h2 { padding-inline-end: .1em; }
 .tv-antenna {
@@ -559,4 +565,17 @@ h1, .gallery h2, .events h2, .station-title strong {
 @media (pointer: fine) {
   .ouija-board { cursor: url("assets/ouija-planchette.png") 11 14, auto; }
   .events .ouija-board .ouija-pointer { cursor: url("assets/ouija-planchette.png") 11 14, pointer; }
+}
+
+#looks .rat-button-label {
+  width: clamp(84px, 19vw, 140px);
+  height: auto;
+  flex: 0 0 auto;
+}
+#looks .rat > img:first-child { flex: 0 0 auto; width: clamp(24px, 5vw, 40px); height: auto; }
+#looks .rat { min-height: 44px; height: auto; padding: 3px; }
+#looks-title { font-size: clamp(1.9rem, 6.5vw, 6rem); }
+.rat-thief { font-family: var(--poster-font); color: #f6be43; text-shadow: 2px 2px #25291f; }
+@media (max-width: 460px) {
+  #looks .gallery-header { align-items: flex-start; flex-direction: column; }
 }

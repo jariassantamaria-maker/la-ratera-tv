@@ -76,45 +76,56 @@ dialog.addEventListener('close', () => {
 });
 
 const rat = document.querySelector('.rat');
-const letters = document.querySelector('.stolen-letters');
+const letterGroups = [...document.querySelectorAll('.stolen-letters')];
 const note = document.querySelector('#rat-note');
 let stealing = false;
 
 async function stealLetter() {
   if (stealing || reduceMotion.matches) return;
-
-  const from = letters.getBoundingClientRect();
-  const to = rat.getBoundingClientRect();
   const thief = document.createElement('span');
   thief.className = 'rat-thief';
   thief.setAttribute('aria-hidden', 'true');
   const sprite = rat.querySelector('img').cloneNode();
-  thief.append(sprite, letters.textContent);
-  thief.style.left = `${from.left}px`;
-  thief.style.top = `${from.top}px`;
-  thief.style.fontSize = getComputedStyle(letters).fontSize;
+  const loot = document.createElement('span');
+  thief.append(sprite, loot);
+  const first = letterGroups[0].getBoundingClientRect();
+  thief.style.left = `${first.left}px`;
+  thief.style.top = `${first.top}px`;
+  thief.style.fontSize = getComputedStyle(letterGroups[0]).fontSize;
   document.body.append(thief);
 
   stealing = true;
-  letters.style.visibility = 'hidden';
+  let position = 'translate(0, 0)';
   try {
-    const escape = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(.55)`;
+    for (const letters of letterGroups) {
+      const target = letters.getBoundingClientRect();
+      const next = `translate(${target.left - first.left}px, ${target.top - first.top}px)`;
+      const hop = thief.animate([{ transform: position }, { transform: next }], {
+        duration: 190, easing: 'steps(4, end)', fill: 'forwards',
+      });
+      await hop.finished;
+      thief.style.transform = next;
+      hop.cancel();
+      position = next;
+      letters.style.visibility = 'hidden';
+      loot.textContent += (loot.textContent ? ' ' : '') + letters.textContent.toUpperCase();
+    }
+    const target = rat.getBoundingClientRect();
     await thief.animate([
-      { transform: 'translate(0, 0)', opacity: 1 },
-      { transform: escape, opacity: 1, offset: 0.8 },
-      { transform: escape, opacity: 0 },
-    ], { duration: 720, easing: 'steps(10, end)' }).finished;
+      { transform: position, opacity: 1 },
+      { transform: `translate(${target.left - first.left}px, ${target.top - first.top}px) scale(.55)`, opacity: 0 },
+    ], { duration: 420, easing: 'steps(7, end)', fill: 'forwards' }).finished;
   } finally {
     thief.remove();
-    letters.style.visibility = '';
+    letterGroups.forEach((letters) => { letters.style.visibility = ''; });
     stealing = false;
   }
 }
 
 const looks = document.querySelector('#looks');
 function discoverRat(event) {
-  if (event.pointerType !== 'mouse' || reduceMotion.matches || stealing) return;
-  const title = letters.getBoundingClientRect();
+  if (event.pointerType !== 'mouse' || reduceMotion.matches || stealing || rat.contains(event.target)) return;
+  const title = looks.querySelector('#looks-title').getBoundingClientRect();
   if (title.top < 0 || title.bottom > window.innerHeight) return;
   looks.removeEventListener('pointermove', discoverRat);
   void stealLetter();
@@ -338,11 +349,12 @@ feature.addEventListener('click', (event) => {
 }, true);
 
 rat.addEventListener('click', async () => {
-  if (stealing) return;
+  if (stealing || rat.disabled) return;
   const next = selected + 1 + Math.floor(Math.random() * (lootCards.length - 1));
   if (!reduceMotion.matches) {
     rat.disabled = true;
     try {
+      await stealLetter();
       const current = lootCards[selected];
       await biteLook(current, current.querySelector('img, video'));
     } finally {
