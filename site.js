@@ -658,7 +658,11 @@ function pauseStationForVideo(video) {
 
 setStationVolume();
 stationVolume.addEventListener('input', setStationVolume);
+const stationAutoplay = new AbortController();
+const cancelStationAutoplay = () => stationAutoplay.abort();
+
 stationPlay.addEventListener('click', async () => {
+  cancelStationAutoplay();
   if (!stationSong.paused) {
     stationSong.pause();
     return;
@@ -671,6 +675,7 @@ stationPlay.addEventListener('click', async () => {
   }
 });
 stationSong.addEventListener('play', () => {
+  cancelStationAutoplay();
   cumbiaAudio.pause();
   for (const video of videosWithAudio) {
     if (!video.paused && !video.muted && video.volume > 0) video.pause();
@@ -685,6 +690,18 @@ for (const video of videosWithAudio) {
   video.addEventListener('volumechange', () => pauseStationForVideo(video));
 }
 stationPlayer.hidden = false;
+
+stationSong.play().catch((error) => {
+  if (error.name !== 'NotAllowedError' || stationAutoplay.signal.aborted) return;
+  document.addEventListener('click', (event) => {
+    if (!event.isTrusted) return;
+    cancelStationAutoplay();
+    if (dialog.open || !cumbiaAudio.paused || event.target.closest(
+      '.channel-tv, .drag-with-me-video, [data-sound], .ouija-pointer',
+    )) return;
+    stationSong.play().catch(() => {});
+  }, { signal: stationAutoplay.signal });
+});
 
 const ouijaScream = document.querySelector('#ouija-scream');
 document.querySelector('.ouija-pointer').addEventListener('click', () => {
