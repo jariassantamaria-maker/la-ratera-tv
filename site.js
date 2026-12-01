@@ -610,3 +610,9 @@ for (const video of videosWithAudio) {
   video.addEventListener('volumechange', () => pauseStationForVideo(video));
 }
 stationPlayer.hidden = false;
+
+const ouijaScream = document.querySelector('#ouija-scream');
+document.querySelector('.ouija-pointer').addEventListener('click', () => {
+  ouijaScream.currentTime = 0;
+  ouijaScream.play().catch(() => {});
+});

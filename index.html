@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Santa Maria La Ratera | Portafolio</title>
 <meta name="description" content="Portafolio de Santa Maria La Ratera, artista drag de la Ciudad de México.">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="style.css?v=ouija">
+<script src="site.js?v=ouija" defer></script>
 </head>
 <body>
 <header class="top">
@@ -47,7 +47,7 @@
   </section>
   <section id="looks" class="gallery" aria-labelledby="looks-title">
     <div class="gallery-header">
-      <h2 id="looks-title">La <span class="stolen-letters">paca</span> de la ratera</h2>
+      <h2 id="looks-title" aria-label="La paca de la ratera">La <span class="stolen-letters">paca</span> de la ratera</h2>
       <div class="gallery-tools">
       <button class="rat" type="button" aria-label="Que la rata elija"><img src="assets/ratita-cursor.png" width="40" height="32" alt=""><span>Que la rata elija</span></button>
       </div>
@@ -283,7 +283,11 @@
         <p>NÑOPQRSTUVWXYZ</p>
         <p>0123456789</p>
       </div>
-    <a class="cta ouija-pointer" href="https://wa.me/524431918463?text=Hola%2C%20Santa%20Maria.%20Quiero%20manifestarte%20en%20mi%20evento." target="_blank" rel="noopener noreferrer">Abrir conversación en WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="cta ouija-pointer" href="https://wa.me/524431918463?text=Hola%2C%20Santa%20Maria.%20Quiero%20manifestarte%20en%20mi%20evento." target="_blank" rel="noopener noreferrer">
+        <img src="assets/ouija-planchette.png" width="48" height="30" alt="">
+        <span>Abrir conversación<br>en WhatsApp</span>
+      </a>
+      <audio id="ouija-scream" src="assets/ouija-grito.wav" preload="auto"></audio>
     </div>
   </section>
 </main>

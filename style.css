@@ -534,11 +534,29 @@ h1, .gallery h2, .events h2, .station-title strong {
 .ouija-letters > div { display: flex; justify-content: space-between; }
 .ouija-letters p { margin: .25rem 0; }
 .events .ouija-pointer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
   max-width: 100%;
-  margin-top: .65rem;
-  padding: 1rem 1.35rem;
+  min-height: 54px;
+  margin-top: .9rem;
+  padding: .45rem .8rem;
+  border: 4px double #633832;
   background: #f1bd78;
   color: #291822;
-  clip-path: polygon(10% 0, 90% 0, 90% 9%, 96% 9%, 96% 20%, 100% 20%, 100% 54%, 89% 54%, 89% 69%, 76% 69%, 76% 82%, 61% 82%, 61% 100%, 39% 100%, 39% 82%, 24% 82%, 24% 69%, 11% 69%, 11% 54%, 0 54%, 0 20%, 4% 20%, 4% 9%, 10% 9%);
+  box-shadow: 4px 4px #100912;
+  font: 800 .86rem/1.25 "Courier New", monospace;
+  text-align: left;
+}
+.ouija-pointer img {
+  display: block;
+  flex: 0 0 48px;
+  image-rendering: pixelated;
 }
 .events .ouija-pointer:is(:hover, :focus-visible) { background: #fff0b6; }
+.events .ouija-pointer:focus-visible { outline: 2px solid #fff0b6; outline-offset: 4px; }
+@media (pointer: fine) {
+  .ouija-board { cursor: url("assets/ouija-planchette.png") 11 14, auto; }
+  .events .ouija-board .ouija-pointer { cursor: url("assets/ouija-planchette.png") 11 14, pointer; }
+}
