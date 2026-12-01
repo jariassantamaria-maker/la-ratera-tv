@@ -369,6 +369,25 @@ rat.addEventListener('click', async () => {
 
 const channelGrid = document.querySelector('#actuaciones > .grid');
 const channels = [...channelGrid.children];
+const cumbiaFiles = [
+  'el-paso-del-gigante',
+  'tiene-espinas-el-rosal',
+  'el-baile-del-perrito',
+  'la-carcacha',
+  'la-ventanita',
+  'desvelado',
+  'nunca-es-suficiente',
+  'ramito-de-violetas',
+  'cumbia-pajaritos',
+];
+for (let i = cumbiaFiles.length - 1; i > 0; i -= 1) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [cumbiaFiles[i], cumbiaFiles[j]] = [cumbiaFiles[j], cumbiaFiles[i]];
+}
+const silentChannels = channels.filter((card) => !card.hasAttribute('data-sound'));
+const cumbiasByChannel = new Map(silentChannels.map((card, index) => [
+  card, `assets/cumbias/${cumbiaFiles[index]}.mp3`,
+]));
 const television = document.createElement('div');
 television.className = 'channel-tv';
 television.innerHTML = `
@@ -383,7 +402,7 @@ television.innerHTML = `
   </div>
   <div class="channel-remote" role="group" aria-label="Control de televisión">
     <button type="button" class="tv-power" aria-label="Encendido de la televisión" aria-pressed="true" title="Prender o apagar"><span aria-hidden="true">⏻</span></button>
-    <button type="button" class="static-toggle" aria-label="Silenciar estática" aria-pressed="false" title="Silenciar estática"><span aria-hidden="true">MUTE</span></button>
+    <button type="button" class="static-toggle" aria-label="Silenciar música y estática de la televisión" aria-pressed="false" title="Silenciar música y estática"><span aria-hidden="true">MUTE</span></button>
     <button type="button" data-channel-step="1" aria-label="Subir de canal" title="Subir de canal"><span class="pixel-arrow" aria-hidden="true"></span></button>
     <button type="button" data-channel-step="-1" aria-label="Bajar de canal" title="Bajar de canal"><span class="pixel-arrow" aria-hidden="true"></span></button>
   </div>
@@ -395,6 +414,14 @@ television.innerHTML = `
   <p class="sr-only channel-status" role="status"></p>
 `;
 const picture = television.querySelector('.channel-picture');
+const stationSong = document.querySelector('#station-song');
+const dedragVideo = document.querySelector('.drag-with-me-video');
+const cumbiaAudio = new Audio();
+cumbiaAudio.preload = 'none';
+cumbiaAudio.loop = true;
+cumbiaAudio.volume = .8;
+let cumbiaTrack;
+let televisionVisible = false;
 const staticLayer = television.querySelector('.tv-static');
 const staticToggle = television.querySelector('.static-toggle');
 const powerButton = television.querySelector('.tv-power');
@@ -475,6 +502,17 @@ function playStatic(antennaNoise = false, strength = 1) {
   }
 }
 
+function updateCumbia() {
+  const muted = staticToggle.getAttribute('aria-pressed') === 'true';
+  const dedragHasSound = !dedragVideo.paused && !dedragVideo.muted && dedragVideo.volume > 0;
+  if (!cumbiaTrack || muted || !televisionVisible || !poweredOn || tuneTimer !== undefined
+      || dialog.open || dedragHasSound || document.hidden) {
+    cumbiaAudio.pause();
+    return;
+  }
+  if (cumbiaAudio.paused) cumbiaAudio.play().catch(() => {});
+}
+
 function tuneChannel(index) {
   channelIndex = (index + channels.length) % channels.length;
   const current = picture.firstElementChild;
@@ -482,6 +520,17 @@ function tuneChannel(index) {
   staticLayer.style.removeProperty('opacity');
   const card = channels[channelIndex];
   picture.append(card);
+  const track = cumbiasByChannel.get(card);
+  if (track !== cumbiaTrack) {
+    cumbiaAudio.pause();
+    cumbiaTrack = track;
+    if (track) cumbiaAudio.src = track;
+    else {
+      cumbiaAudio.removeAttribute('src');
+      cumbiaAudio.load();
+    }
+  }
+  updateCumbia();
   channelStatus.textContent = `Canal ${channelIndex + 1} de ${channels.length}`;
   updatePlayback();
 }
@@ -491,6 +540,7 @@ staticToggle.addEventListener('click', () => {
   const muted = staticToggle.getAttribute('aria-pressed') !== 'true';
   staticToggle.setAttribute('aria-pressed', String(muted));
   if (muted) staticSource?.stop();
+  updateCumbia();
 });
 const channelButtons = [...television.querySelectorAll('[data-channel-step]')];
 
@@ -499,6 +549,7 @@ function updateRemote() {
   picture.inert = tuning || !poweredOn;
   tuner.disabled = tuning || !poweredOn || secretUnlocked;
   staticLayer.classList.toggle('is-tuning', tuning);
+  updateCumbia();
   for (const button of channelButtons) {
     button.setAttribute('aria-disabled', String(tuning || !poweredOn));
   }
@@ -576,12 +627,23 @@ powerButton.addEventListener('click', () => {
 tuneChannel(0);
 updateRemote();
 
+const televisionObserver = new IntersectionObserver(([entry]) => {
+  televisionVisible = entry.isIntersecting && entry.intersectionRatio >= .15;
+  updateCumbia();
+}, { threshold: [.15] });
+televisionObserver.observe(television.querySelector('.channel-screen'));
+television.addEventListener('click', updateCumbia);
+document.addEventListener('visibilitychange', updateCumbia);
+new MutationObserver(updateCumbia).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+dedragVideo.addEventListener('play', updateCumbia);
+dedragVideo.addEventListener('pause', updateCumbia);
+dedragVideo.addEventListener('volumechange', updateCumbia);
+cumbiaAudio.addEventListener('play', () => stationSong.pause());
+
 const stationPlayer = document.querySelector('.station-player');
-const stationSong = document.querySelector('#station-song');
 const stationPlay = document.querySelector('#station-play');
 const stationVolume = document.querySelector('#station-volume');
 const stationMessage = stationPlayer.querySelector('.station-message');
-const dedragVideo = document.querySelector('.drag-with-me-video');
 const videosWithAudio = [detail, dedragVideo];
 
 function setStationVolume() {
@@ -609,6 +671,7 @@ stationPlay.addEventListener('click', async () => {
   }
 });
 stationSong.addEventListener('play', () => {
+  cumbiaAudio.pause();
   for (const video of videosWithAudio) {
     if (!video.paused && !video.muted && video.volume > 0) video.pause();
   }
