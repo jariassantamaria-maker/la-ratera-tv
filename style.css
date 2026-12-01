@@ -93,7 +93,7 @@ body{
 .hero{background:linear-gradient(160deg,#2b1329,var(--ink) 65%)}
 .screen{border:2px solid #a95a90;box-shadow:5px 6px #471c42}
 h1,.gallery h2,.events h2{font-family:var(--poster-font);font-weight:700;text-transform:uppercase;letter-spacing:.015em}
-.artist-motto{max-width:34ch;font-family:inherit;font-style:italic;color:var(--paper)}
+.artist-motto{max-width:34ch;font-family:var(--poster-font);font-style:normal;color:var(--paper)}
 .cta{box-shadow:4px 4px var(--acid);border:2px solid var(--ink);white-space:normal}
 .gallery-header{gap:10px;border-bottom:1px dashed #ff9ede83;padding-bottom:14px}
 .gallery h2{font-size:clamp(2rem,8vw,7rem);color:var(--accent);text-shadow:3px 3px #702d66}
